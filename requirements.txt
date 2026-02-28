@@ -1,0 +1,37 @@
+# 天龙引擎报告系统 - 依赖包列表
+
+# 核心依赖
+python-docx>=0.8.11
+pandas>=1.5.3
+openpyxl>=3.1.2
+Jinja2>=3.1.2
+
+# 数据处理
+numpy>=1.24.3
+scipy>=1.10.1
+matplotlib>=3.7.1
+seaborn>=0.12.2
+
+# 工具库
+click>=8.1.3
+colorama>=0.4.6
+tqdm>=4.65.0
+python-dateutil>=2.8.2
+
+# 开发依赖
+pytest>=7.3.1
+black>=23.3.0
+flake8>=6.0.0
+mypy>=1.3.0
+pre-commit>=3.3.2
+
+# 文档生成
+sphinx>=7.0.1
+sphinx-rtd-theme>=1.2.0
+myst-parser>=2.0.0
+
+# 可选依赖（特定功能）
+# pdfkit>=1.0.0  # PDF生成
+# pymupdf>=1.22.5  # PDF处理
+# sqlalchemy>=2.0.15  # 数据库支持
+# requests>=2.31.0  # HTTP请求

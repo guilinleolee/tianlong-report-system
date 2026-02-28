@@ -1,0 +1,235 @@
+# 天龙引擎报告系统 - 配置文件示例
+# 复制此文件为 config.yaml 并修改配置
+
+# 系统配置
+system:
+  name: "天龙引擎报告系统"
+  version: "1.0.0"
+  author: "李凌 (天龙引擎主理人)"
+  language: "zh-CN"
+  timezone: "Asia/Shanghai"
+  debug: false
+  log_level: "INFO"
+
+# 报告配置
+report:
+  default_template: "professional"
+  output_format: "docx"
+  output_directory: "./reports"
+  date_format: "%Y年%m月%d日"
+  time_format: "%H:%M:%S"
+  
+  templates:
+    professional:
+      name: "专业报告模板"
+      description: "适用于正式场合的专业报告"
+      file: "templates/professional.docx"
+      
+    simple:
+      name: "简洁报告模板"
+      description: "适用于日常汇报的简洁报告"
+      file: "templates/simple.docx"
+      
+    detailed:
+      name: "详细报告模板"
+      description: "包含详细分析和数据的完整报告"
+      file: "templates/detailed.docx"
+
+# 数据配置
+data:
+  input_directory: "./data"
+  supported_formats: [".csv", ".xlsx", ".xls", ".json", ".txt"]
+  
+  validation:
+    check_missing_values: true
+    check_duplicates: true
+    check_data_types: true
+    max_missing_percentage: 10.0
+    max_duplicate_percentage: 20.0
+    
+  processing:
+    auto_clean: true
+    fill_missing: true
+    remove_duplicates: true
+    normalize_dates: true
+
+# 分析配置
+analysis:
+  enabled_modules:
+    - "descriptive"
+    - "trend"
+    - "correlation"
+    - "outlier"
+    
+  descriptive:
+    include_basic_stats: true
+    include_percentiles: true
+    include_frequency: true
+    
+  trend:
+    time_column: "日期"
+    value_column: "数值"
+    period: "daily"
+    
+  correlation:
+    method: "pearson"
+    threshold: 0.7
+    
+  outlier:
+    method: "iqr"
+    multiplier: 1.5
+
+# 可视化配置
+visualization:
+  enabled: true
+  theme: "default"
+  color_palette: "Set2"
+  
+  charts:
+    bar_chart:
+      width: 10
+      height: 6
+      
+    line_chart:
+      width: 12
+      height: 6
+      
+    pie_chart:
+      width: 8
+      height: 8
+      
+    scatter_plot:
+      width: 10
+      height: 8
+
+# 输出配置
+output:
+  formats:
+    docx:
+      enabled: true
+      default_template: "professional"
+      
+    pdf:
+      enabled: false
+      requires_wkhtmltopdf: true
+      
+    html:
+      enabled: true
+      include_charts: true
+      
+    excel:
+      enabled: true
+      include_raw_data: true
+      include_summary: true
+  
+  naming:
+    pattern: "report_{date}_{time}"
+    date_format: "%Y%m%d"
+    time_format: "%H%M%S"
+    
+  quality:
+    compression: true
+    optimize_images: true
+    embed_fonts: true
+
+# 邮件配置 (可选)
+email:
+  enabled: false
+  smtp_server: "smtp.example.com"
+  smtp_port: 587
+  use_tls: true
+  username: "your_email@example.com"
+  password: "your_password"
+  from_address: "reports@tianlong-engine.com"
+  default_recipients: ["recipient@example.com"]
+
+# 日志配置
+logging:
+  file: "./logs/tianlong_report_system.log"
+  max_size_mb: 10
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  handlers:
+    console:
+      enabled: true
+      level: "INFO"
+      
+    file:
+      enabled: true
+      level: "DEBUG"
+      
+    email:
+      enabled: false
+      level: "ERROR"
+      recipients: ["admin@tianlong-engine.com"]
+
+# 性能配置
+performance:
+  max_workers: 4
+  chunk_size: 1000
+  cache_enabled: true
+  cache_ttl_seconds: 3600
+  
+  limits:
+    max_file_size_mb: 100
+    max_records_per_file: 1000000
+    max_total_records: 10000000
+
+# 安全配置
+security:
+  encryption:
+    enabled: false
+    algorithm: "AES-256"
+    
+  access_control:
+    enabled: false
+    allowed_ips: ["127.0.0.1"]
+    
+  data_protection:
+    mask_sensitive_data: true
+    sensitive_fields: ["身份证号", "手机号", "邮箱", "银行卡号"]
+
+# 监控配置
+monitoring:
+  enabled: true
+  metrics_port: 9090
+  
+  alerts:
+    enabled: true
+    error_threshold: 5
+    warning_threshold: 10
+    
+  health_check:
+    interval_seconds: 60
+    timeout_seconds: 30
+
+# 集成配置
+integrations:
+  n8n:
+    enabled: false
+    webhook_url: "https://your-n8n-instance.com/webhook/xxx"
+    
+  openclaw:
+    enabled: false
+    api_key: "your_openclaw_api_key"
+    
+  github:
+    enabled: false
+    repository: "yourusername/tianlong_report_system"
+    branch: "main"
+
+# 备份配置
+backup:
+  enabled: true
+  directory: "./backups"
+  schedule: "daily"
+  retention_days: 30
+  compress: true
+
+# 更新配置
+update:
+  check_for_updates: true
+  frequency: "weekly"
+  channel: "stable"
+  auto_update: false
